@@ -18,7 +18,7 @@ int main() {
                                                             //day, week, month and year
 
     printf("=========== CARBON EMISSION CALCULATOR ===========\n\n\n");
-    printf("Hi there, we are the carbon police!! \nNo need to worry though we're only here to help you measure your emission and understand your impact.\n");
+    printf("Hi there, we are the carbon police!!\nNo need to worry though we're only here to help you measure your emission and understand your impact.\n");
     printf("Your journey may seem short, but what is its environmental impact?\n");
     printf("==================================================================================================\n\n");
     
@@ -50,13 +50,18 @@ int main() {
         printf("\nEnter option 1, 2, 3, 4 or 5: ");
         printf("\n");
 
-        if (scanf(" %d", &choice) != 1) {
+        int inputResult = scanf("%d", &choice);
+        if (inputResult == EOF) {
+            printf("\nUnable to read the transport choice.\n");
+            return 1;
+        }
+        clearInput();
+
+        if (inputResult != 1 || choice < 1 || choice > 5) {
             printf("Invalid choice! Please enter a number corresponding to the mode of transport.\n\n");
-            clearInput();
             i--;
             continue;
         }
-        clearInput();
 
         printf("Enter the total distance you cover daily with this mode (in km): ");
         printf("\n");
@@ -130,7 +135,6 @@ void clearInput(void) {
     while ((c = getchar()) != '\n' && c != EOF) {
     }
 }
-
 
 
 
