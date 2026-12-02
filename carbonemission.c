@@ -1,4 +1,5 @@
 #include <stdio.h>
+//the carbon emission factors of each mode of transport per km
 #define CAR 153.3
 #define TRAIN 35
 #define BUS 90
@@ -8,13 +9,13 @@
 void clearInput(void);
 
 int main() {
-    int trips;
-    int choice;
-    double distance;
-    float carbonFactor;
-    double emissions;
-    double emPerday = 0, emPerweek, emPermonth, emPeryear;
-
+    int trips;          //number of journeys made in a day
+    int choice;         //which mode of transport
+    double distance;    //distance covered in day using that specific mode of transport
+    float carbonFactor; //how much carbon is emitted per km by that mode of transport
+    double emissions;   //how much carbon is emitted in total in a day by that mode of transport
+    double emPerday = 0, emPerweek, emPermonth, emPeryear;  //the emissions multiplied to the amount per 
+                                                            //day, week, month and year
 
     printf("=========== CARBON EMISSION CALCULATOR ===========\n\n\n");
     printf("Hi there, we are the carbon police!! \nNo need to worry though we're only here to help you measure your emission and understand your impact.\n");
@@ -118,6 +119,11 @@ int main() {
 
     return 0;
 }
+
+/*
+clearInput discards any invalid input entered allowing the user to re-enter 
+valid input when prompted again
+*/
 
 void clearInput(void) {
     int c;
