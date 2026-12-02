@@ -16,7 +16,7 @@ int main() {
     double emPerday = 0, emPerweek, emPermonth, emPeryear;
 
 
-    printf("=========== CARBON TRAIL ===========\n\n\n");
+    printf("=========== CARBON EMISSION CALCULATOR ===========\n\n\n");
     printf("Hi there, we are the carbon police!! \nNo need to worry though we're only here to help you measure your emission and understand your impact.\n");
     printf("Your journey may seem short, but what is its environmental impact?\n");
     printf("==================================================================================================\n\n");
