@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: carboncalc-job
+  labels:
+    app: carbonemission
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+      containers:
+        - name: carbonemission-calculator
+          image: carbonemission:1.0
+          imagePullPolicy: IfNotPresent
+          # Example one-off run: 1 trip, car (option 1), 10 km.
+          # Replace these sample answers with the values you want to test.
+          command: ["/carbonemission"]
+          args: ["1", "1", "10"]
+          resources:
+            limits:
+              memory: "64Mi"
+              cpu: "250m"
+          requests:
+            memory: "16Mi"
+            cpu: "50m"
