@@ -1,6 +1,6 @@
 # Carbon Emission Calculator
 
-This 
+This is a small calculator that helps you estimate your daily carbon emissions from the modes of tranport you use and the distance you cover.
 
 The program asks how many trips the user makes in a day. For each trip, the user selects a transport mode and enters the total distance travelled. The calculator estimates emissions for each trip, adds them together, and displays daily, weekly, monthly, and yearly totals.
 
@@ -17,12 +17,6 @@ The program currently uses these emission factors:
 | Plane | 254.3 g CO2e/km |
 
 These are the values currently defined in the source code. Emission factors can vary depending on vehicle type, occupancy, energy source, and methodology, so the results should be treated as estimates.
-
-## Requirements
-
-To compile and run the program locally, you need:
-- A C compiler such as GCC or Clang
-- A terminal
 
 ## Compile and run
 
@@ -97,3 +91,4 @@ The program checks that:
 - Weekly, monthly, and yearly results assume that the user has the same daily travel pattern throughout the whole time.
 - The monthly estimate uses 30 days however there are months with 31 or 28 days
 - The emission factors are just averages. eg: Different cars emit different amounts of Carbon. The emission factors per person per km in the shared modes of transport like the train, the bus and the plane also assume that they are fully packed and therefore divides the emission factor per km by the full capacity of the vessel.
+-For the bicycle the emission factor is 0 since the program only considers the operational emissions and not the emissions during its assembly and manufacture.
