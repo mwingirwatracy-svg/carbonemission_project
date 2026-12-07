@@ -16,4 +16,4 @@ COPY --from=build /app/carbonemission /carbonemission
 USER 65534:65534
 
 # Run the calculator when the container starts.
-CMD ["./carbon-calculator"]
+CMD ["/carbonemission"]
