@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: carboncalc-cron
+  labels:
+    app: carbonemission
+spec:
+  # Runs a sample calculation every day at midnight.
+  schedule: "*/10 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: carbonemission-calculator
+              image: carbonemission:1.0
+              imagePullPolicy: IfNotPresent
+              # Example scheduled run: 1 trip, car (option 1), 10 km.
+              # This is a sample run, not a record of a real user's journeys.
+              command: ["/carbonemission"]
+              args: ["1", "1", "10"]
