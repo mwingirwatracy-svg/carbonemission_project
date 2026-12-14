@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carbon Emission Calculator</title>
+  <style>
+    :root {
+      --ink: #17322b;
+      --muted: #6d7d78;
+      --forest: #1f5e4a;
+      --lime: #c9e265;
+      --cream: #f5f3ed;
+      --white: #fff;
+      --line: #dde4df;
+      --danger: #b44b45;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 90% 10%, rgba(201, 226, 101, .18), transparent 24rem),
+        var(--cream);
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 32px 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--lime);
+    }
+
+    .brand-mark svg { width: 25px; }
+
+    .header-note {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(380px, .92fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    h1 {
+      max-width: 620px;
+      margin: 7px 0 16px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 6vw, 78px);
+      line-height: .95;
+      letter-spacing: -.055em;
+      font-weight: 700;
+    }
+
+    h1 em { color: var(--forest); font-style: italic; }
+
+    .intro {
+      max-width: 560px;
+      margin: 0 0 30px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .impact-strip {
+      display: flex;
+      gap: 28px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .impact-item strong {
+      display: block;
+      color: var(--forest);
+      font-family: Georgia, serif;
+      font-size: 28px;
+    }
+
+    .impact-item span {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .calculator {
+      background: var(--white);
+      border: 1px solid rgba(23, 50, 43, .08);
+      border-radius: 28px;
+      box-shadow: 0 24px 70px rgba(37, 65, 55, .11);
+      padding: 28px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 25px;
+    }
+
+    .trip-count {
+      background: #edf3ed;
+      color: var(--forest);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .trips {
+      display: grid;
+      gap: 12px;
+    }
+
+    .trip {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) 112px 34px;
+      gap: 8px;
+      align-items: end;
+      animation: enter .28s ease both;
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .trip-number {
+      width: 34px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      margin: 0 0 7px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    select, input {
+      width: 100%;
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfcfb;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    select { padding: 0 36px 0 12px; }
+    input { padding: 0 12px; }
+
+    select:focus, input:focus {
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(31, 94, 74, .09);
+    }
+
+    .distance-wrap { position: relative; }
+    .distance-wrap input { padding-right: 32px; }
+    .distance-wrap span {
+      position: absolute;
+      right: 10px;
+      bottom: 15px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .remove-trip {
+      width: 34px;
+      height: 48px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #98a69f;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .remove-trip:hover { color: var(--danger); background: #fff1ef; }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1.55fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button { font: inherit; }
+
+    .add-button, .calculate-button {
+      height: 52px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .add-button {
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--forest);
+    }
+
+    .calculate-button {
+      border: 0;
+      background: var(--forest);
+      color: var(--white);
+      box-shadow: 0 10px 24px rgba(31, 94, 74, .18);
+    }
+
+    .calculate-button:hover { background: #174b3b; }
+    .calculate-button:disabled { opacity: .65; cursor: wait; }
+
+    .error {
+      min-height: 18px;
+      margin: 10px 0 0;
+      color: var(--danger);
+      font-size: 13px;
+    }
+
+    .results {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .results.visible { display: block; animation: enter .35s ease both; }
+
+    .results-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .results-title span { color: var(--muted); font-size: 12px; }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .result {
+      border-radius: 12px;
+      background: #f3f6f1;
+      padding: 12px 10px;
+    }
+
+    .result strong {
+      display: block;
+      color: var(--forest);
+      font-family: Georgia, serif;
+      font-size: 19px;
+    }
+
+    .result span {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      h1 { max-width: 700px; }
+      .calculator { max-width: 680px; }
+    }
+
+    @media (max-width: 560px) {
+      .shell { padding: 18px 16px 32px; }
+      header { margin-bottom: 30px; }
+      .header-note { display: none; }
+      h1 { font-size: 48px; }
+      .impact-strip { gap: 14px; }
+      .impact-item strong { font-size: 22px; }
+      .calculator { padding: 18px 14px; border-radius: 20px; }
+      .trip { grid-template-columns: 28px minmax(0, 1fr) 88px 30px; }
+      .actions { grid-template-columns: 1fr 1.35fr; }
+      .result-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 27C15.8 17.5 20 10.7 27 6.5C27.5 15.8 23.5 23.2 16 27Z" fill="#17322b"/>
+            <path d="M16 27C15.7 20 12.1 15.5 5.5 13.5C6 20.6 9.8 25 16 27Z" fill="#17322b"/>
+          </svg>
+        </div>
+        <span>Carbon Police</span>
+      </div>
+      <div class="header-note">Personal footprint tool</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Know your<br><em>carbon journey.</em></h1>
+        <p class="intro">Your journey may seem short, but what is its environmental impact? Add your daily trips and see the carbon footprint of how you move.</p>
+
+        <div class="impact-strip" aria-label="Estimate information">
+          <div class="impact-item"><strong>5</strong><span>Transport modes</span></div>
+          <div class="impact-item"><strong>4</strong><span>Timeframes</span></div>
+          <div class="impact-item"><strong>kg</strong><span>CO₂e results</span></div>
+        </div>
+      </div>
+
+      <div class="calculator">
+        <div class="panel-head">
+          <h2>Your trips</h2>
+          <div class="trip-count" id="tripCount">1 trip</div>
+        </div>
+
+        <div class="trips" id="trips"></div>
+
+        <div class="actions">
+          <button class="add-button" type="button" id="addTrip">+ Add trip</button>
+          <button class="calculate-button" type="button" id="calculate">Calculate footprint</button>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+
+        <div class="results" id="results">
+          <div class="results-title">
+            <h2 style="margin:0;font-family:Georgia,serif;font-size:21px">Your footprint</h2>
+            <span>kg CO₂e</span>
+          </div>
+          <div class="result-grid">
+            <div class="result"><strong id="day">—</strong><span>Per day</span></div>
+            <div class="result"><strong id="week">—</strong><span>Per week</span></div>
+            <div class="result"><strong id="month">—</strong><span>Per month</span></div>
+            <div class="result"><strong id="year">—</strong><span>Per year</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tripsEl = document.getElementById('trips');
+    const tripCountEl = document.getElementById('tripCount');
+    const errorEl = document.getElementById('error');
+    const resultsEl = document.getElementById('results');
+
+    const modes = [
+      { value: 1, label: 'Car' },
+      { value: 2, label: 'Train' },
+      { value: 3, label: 'Bus' },
+      { value: 4, label: 'Bicycle / walking' },
+      { value: 5, label: 'Plane' }
+    ];
+
+    let tripNumber = 0;
+
+    function addTrip(mode = 1, distance = '') {
+      if (tripsEl.children.length >= 50) return;
+      tripNumber++;
+      const id = tripNumber;
+      const row = document.createElement('div');
+      row.className = 'trip';
+      row.dataset.id = id;
+      row.innerHTML = `
+        <div class="trip-number">${String(tripsEl.children.length + 1).padStart(2, '0')}</div>
+        <div>
+          <label for="mode-${id}">Transport</label>
+          <select id="mode-${id}" name="mode">
+            ${modes.map(item => `<option value="${item.value}" ${item.value === mode ? 'selected' : ''}>${item.label}</option>`).join('')}
+          </select>
+        </div>
+        <div class="distance-wrap">
+          <label for="distance-${id}">Distance</label>
+          <input id="distance-${id}" name="distance" type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" value="${distance}">
+          <span>km</span>
+        </div>
+        <button class="remove-trip" type="button" title="Remove trip" aria-label="Remove trip">×</button>
+      `;
+
+      row.querySelector('.remove-trip').addEventListener('click', () => {
+        row.remove();
+        renumberTrips();
+      });
+
+      tripsEl.appendChild(row);
+      updateCount();
+    }
+
+    function renumberTrips() {
+      [...tripsEl.children].forEach((row, index) => {
+        row.querySelector('.trip-number').textContent = String(index + 1).padStart(2, '0');
+      });
+      updateCount();
+    }
+
+    function updateCount() {
+      const count = tripsEl.children.length;
+      tripCountEl.textContent = `${count} ${count === 1 ? 'trip' : 'trips'}`;
+    }
+
+    document.getElementById('addTrip').addEventListener('click', () => {
+      addTrip();
+      const inputs = tripsEl.querySelectorAll('input');
+      inputs[inputs.length - 1].focus();
+    });
+
+    document.getElementById('calculate').addEventListener('click', async () => {
+      errorEl.textContent = '';
+      resultsEl.classList.remove('visible');
+      const trips = [];
+
+      for (const row of tripsEl.children) {
+        const mode = Number(row.querySelector('[name="mode"]').value);
+        const distanceInput = row.querySelector('[name="distance"]');
+        const distance = Number(distanceInput.value);
+
+        if (distanceInput.value.trim() === '' || !Number.isFinite(distance) || distance < 0) {
+          errorEl.textContent = 'Please enter a valid, non-negative distance for every trip.';
+          distanceInput.focus();
+          return;
+        }
+        trips.push({ mode, distance });
+      }
+
+      if (!trips.length) {
+        errorEl.textContent = 'Add at least one trip to calculate your footprint.';
+        return;
+      }
+
+      const button = document.getElementById('calculate');
+      button.disabled = true;
+      button.textContent = 'Calculating…';
+
+      try {
+        const response = await fetch('/calculate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ trips })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Calculation failed.');
+
+        for (const period of ['day', 'week', 'month', 'year']) {
+          document.getElementById(period).textContent = data.results[period].toFixed(3);
+        }
+        resultsEl.classList.add('visible');
+      } catch (error) {
+        errorEl.textContent = error.message;
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Calculate footprint';
+      }
+    });
+
+    addTrip();
+  </script>
+</body>
+</html>
