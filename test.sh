@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SOURCE="$ROOT_DIR/main.c"
+SOURCE="$ROOT_DIR/carbonemission.c"
 BUILD_DIR="$(mktemp -d)"
 PROGRAM="$BUILD_DIR/carbon-calculator"
 
