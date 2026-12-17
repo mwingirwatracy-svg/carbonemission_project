@@ -24,6 +24,6 @@ spec:
             limits:
               memory: "64Mi"
               cpu: "250m"
-          requests:
-            memory: "16Mi"
-            cpu: "50m"
+            requests:
+              memory: "16Mi"
+              cpu: "50m"
