@@ -12,7 +12,7 @@ import re
 import subprocess
 
 HOST = "127.0.0.1"
-PORT = 8000
+PORT = int(__import__("os").environ.get("PORT", "8000"))
 PROJECT_DIR = Path(__file__).resolve().parent
 HTML_FILE = PROJECT_DIR / "index.html"
 DOCKER_IMAGE = "carbonemission:1.0"
@@ -128,7 +128,7 @@ class RequestHandler(BaseHTTPRequestHandler):
             self.send_json(500, {"error": "Docker CLI was not found. Install Docker and make sure it is on PATH."})
 
     def log_message(self, format_string, *args):
-        print("%s - %s" % (self.address_string(), format_string % args))
+        print("%s - %s" % (self.client_address[0], format_string % args))
 
 
 if __name__ == "__main__":
