@@ -4,6 +4,8 @@ This is a small calculator that helps you estimate your daily carbon emissions f
 
 The program asks how many trips the user makes in a day. For each trip, the user selects a transport mode and enters the total distance travelled. The calculator estimates emissions for each trip, adds them together, and displays daily, weekly, monthly, and yearly totals.
 
+You can find it here http://127.0.0.1:8000
+
 ## Transport modes and emission factors
 
 The program currently uses these emission factors:
